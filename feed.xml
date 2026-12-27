@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Conor Grogan</title>
+  <subtitle>Technical notes in formal mathematics, cryptography, zero-knowledge security, blockchain forensics, and AI systems.</subtitle>
+  <link href="https://jconorgrogan.github.io/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://jconorgrogan.github.io/" rel="alternate" type="text/html"/>
+  <id>https://jconorgrogan.github.io/</id>
+  <updated>2026-12-26T00:00:00Z</updated>
+  <author>
+    <name>Conor Grogan</name>
+    <uri>https://jconorgrogan.github.io/</uri>
+  </author>
+
+  <entry>
+    <title>Chess "White = Black" proof: equal legal checkmate boards despite White moving first (+ Chess960 tie broken by 16)</title>
+    <link href="https://jconorgrogan.github.io/findings/chess-white-equals-black/" rel="alternate" type="text/html"/>
+    <id>https://jconorgrogan.github.io/findings/chess-white-equals-black/</id>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Hybrid Lean 4 (1,667 zero-sorry theorems, 0 custom axioms) and exhaustive C++20 proof that under clockless standard legal chess counting (board, turn), reachable White-win and Black-win checkmates tie for every piece and pawn count W(n, p) = B(n, p). Documents 36,268+ castling vampires under full state, Chess960 #65/#891 W - B = -16, 102.83x supply bound collapse, 6 localized beyond-Syzygy fortress policies, and the C15 independent clean-room verifier.</summary>
+  </entry>
+
+  <entry>
+    <title>5D aperiodic "Einstein" tile (CLARK, verified across 3 proof kernels) + 4D JACKIE &amp; all-dimension formalization</title>
+    <link href="https://jconorgrogan.github.io/findings/clark-5d-monotile/" rel="alternate" type="text/html"/>
+    <id>https://jconorgrogan.github.io/findings/clark-5d-monotile/</id>
+    <published>2026-10-07T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>CLARK (5D): explicit single tile (31 unit 5-cubes, 256 pyramidal keys) mechanically verified by Lean, NanoDa, and con-ron (69,558 declarations, PalomarMonotiles.T5_strongAperiodicity, finite full Euclidean symmetry &lt;= 3,840, standard axioms only; PALOMAR-2026-10-07-000006 v1; Zenodo doi:10.5281/zenodo.23197680). Later work on main adds JACKIE (4D, 56 pyramidal keys) and a Lean-compiled d &gt;= 2 translation-aperiodicity construction (external Palomar preflight timed out at 5.5h; Adam Scherlis holds Sept 2026 prior art for the 4D 56-keyed product and all-dimension program).</summary>
+  </entry>
+
+  <entry>
+    <title>Prime numbers proof (minor arcs at 2/15 + Guth-Maynard): Palomar high-trust, reused in Mark Lewko's 39/17 zero-density proof</title>
+    <link href="https://jconorgrogan.github.io/findings/prime-minor-arcs/" rel="alternate" type="text/html"/>
+    <id>https://jconorgrogan.github.io/findings/prime-minor-arcs/</id>
+    <published>2026-09-27T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Palomar high-trust (PALOMAR-2026-09-27-000001 v1, commit f369f267; Lean + NanoDa + con-ron + Comparator; Zenodo doi:10.5281/zenodo.23191412) 1,861-module Lean 4 formalization of AllCenterMAP.map_two_fifteenths with an internal Guth-Maynard proof. Apache-2.0 Fourier, Poisson, Mellin, and Gamma modules were formally adapted and credited by Mark Lewko in high-trust Palomar entries including PALOMAR-2026-10-11-000010 v1 (39/17 zero-density bound).</summary>
+  </entry>
+
+  <entry>
+    <title>Tiling equivalent to the consistency of math (ZFC): 975 seeded &amp; 11,487 unseeded Wang tiles</title>
+    <link href="https://jconorgrogan.github.io/findings/zfc-wang-tiles/" rel="alternate" type="text/html"/>
+    <id>https://jconorgrogan.github.io/findings/zfc-wang-tiles/</id>
+    <published>2026-10-24T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Two Wang-tile constructions equivalent to Elliot Glazer's 230-state K230 Turing machine (Con(ZFC)): Lean 4 theorem K230Verification.exact_11487_equivalence for 11,487 unseeded full-plane tiles on Z^2 (124 modules, standard axioms only, leanchecker + strict NanoDa + passing Oct 24, 2026 GitHub Actions Palomar mechanical preflight, not Palomar-registered yet) and a compact 975-tile seeded half-plane compiler (8,561 SAT checks, 20,000 rows and 800.1M edge matches).</summary>
+  </entry>
+
+  <entry>
+    <title>Satoshi Bitcoin whitepapers cracked: hidden PDF fingerprints across all 3 original editions (384/384 bits)</title>
+    <link href="https://jconorgrogan.github.io/findings/bitcoin-whitepaper-pdf-crack/" rel="alternate" type="text/html"/>
+    <id>https://jconorgrogan.github.io/findings/bitcoin-whitepaper-pdf-crack/</id>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>OpenOffice.org 2.4 hashed the Windows temp path (including the Windows username by default) into PDF /ID trailers. Exact MD5 preimages matching all 384/384 bits across the Oct 2008 draft, Nov 2008 COPA Exhibit NB1, and Mar 2009 bitcoin.pdf resolve all three to d:\tmp\... at timestamps compatible with 64 Hz ticks with zero Windows username exposed, verifiable offline in under one second.</summary>
+  </entry>
+
+  <entry>
+    <title>RISC Zero critical zero-knowledge bug allowing forged proofs (patched in v3.2.0)</title>
+    <link href="https://jconorgrogan.github.io/findings/risc-zero-soundness-bug/" rel="alternate" type="text/html"/>
+    <id>https://jconorgrogan.github.io/findings/risc-zero-soundness-bug/</id>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Missing per-mode curIdx domain bounds in RISC Zero rv32im PoseidonPaging (zirgen inst_p2.zir) paired with unconstrained MemoryPageOut replacement data; reported Nov 24, 2026, fixed Nov 25, 2026 (zirgen 4ecf5f4b02), and patched Dec 15, 2026 in RISC Zero v3.2.0 across GHSA-2hwm-f3w3-mqh4, GHSA-ch2h-hq7p-7w22, and GHSA-q269-jqj2-29mg (published advisories list empty credits).</summary>
+  </entry>
+
+  <entry>
+    <title>Crypto Canary: live 24/7 Bitcoin quantum exposure monitor (43,053 canary addresses)</title>
+    <link href="https://jconorgrogan.github.io/findings/crypto-canary/" rel="alternate" type="text/html"/>
+    <id>https://jconorgrogan.github.io/findings/crypto-canary/</id>
+    <published>2026-11-15T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Live 24/7 early-warning monitor tracking 43,053 public Bitcoin canary addresses (Patoshi blocks, burn addresses, vaults, puzzles; plus separate 135-address BTC/ETH balance sweep) and exact chain-wide public-key exposure (64.10% of circulating BTC unexposed at block 978,177) with open CORS-enabled JSON and Atom feeds.</summary>
+  </entry>
+</feed>

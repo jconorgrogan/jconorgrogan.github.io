@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZFC Wang Tiles: 11,487 Unseeded Full-Plane &amp; 975 Seeded Half-Plane Tiles | Conor Grogan</title>
+  <meta name="description" content="Two Wang-tile constructions equivalent to Elliot Glazer's 230-state K230 Turing machine (Con(ZFC)): a Lean 4 + NanoDa formalization of 11,487 unseeded full-plane tiles on Z^2 (K230Verification.exact_11487_equivalence) and a compact 975-tile seeded half-plane compiler.">
+  <meta name="author" content="Conor Grogan">
+  <meta name="robots" content="index, follow, max-snippet:-1">
+  <link rel="canonical" href="https://jconorgrogan.github.io/findings/zfc-wang-tiles/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="Conor Grogan Findings" href="https://jconorgrogan.github.io/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ZFC Wang Tiles: 11,487 Unseeded Full-Plane &amp; 975 Seeded Half-Plane Tiles">
+  <meta property="og:description" content="Lean 4 + NanoDa proof of 11,487 unseeded full-plane Wang tiles equivalent to K230 nonhalting (K230Verification.exact_11487_equivalence), plus a compact 975-tile seeded half-plane compiler.">
+  <meta property="og:url" content="https://jconorgrogan.github.io/findings/zfc-wang-tiles/">
+  <meta property="og:site_name" content="Conor Grogan">
+  <meta property="article:published_time" content="2026-10-24">
+  <meta property="article:modified_time" content="2026-12-26">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@jconorgrogan">
+  <meta name="twitter:creator" content="@jconorgrogan">
+  <meta name="twitter:title" content="ZFC Wang Tiles: 11,487 Unseeded Full-Plane &amp; 975 Seeded Half-Plane Tiles">
+  <meta name="twitter:description" content="11,487 unseeded full-plane Wang tiles (Lean 4 + NanoDa) and 975 seeded half-plane Wang tiles equivalent to K230 / Con(ZFC).">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://jconorgrogan.github.io/findings/zfc-wang-tiles/#article",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jconorgrogan.github.io/findings/zfc-wang-tiles/"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://jconorgrogan.github.io/#website",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/"
+    },
+    "inLanguage": "en",
+    "headline": "ZFC Wang Tiles: 11,487 Unseeded Full-Plane Tiles and 975 Seeded Half-Plane Tiles",
+    "description": "Two Wang-tile constructions encoding Elliot Glazer's 230-state K230 Turing machine: a Lean 4 + NanoDa formalization of 11,487 unseeded full-plane Wang tiles on Z^2 (K230Verification.exact_11487_equivalence, 124 modules, standard axioms only) and a 975-tile seeded half-plane compiler verified across 8,561 SAT machine checks and 20,000 rows (800,100,000 edge matches).",
+    "url": "https://jconorgrogan.github.io/findings/zfc-wang-tiles/",
+    "datePublished": "2026-10-24",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "@id": "https://jconorgrogan.github.io/#person",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/",
+      "sameAs": "https://orcid.org/0009-0000-9262-2437"
+    },
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://jconorgrogan.github.io/#person",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/"
+    },
+    "isBasedOn": [
+      "https://github.com/jconorgrogan/k230-wang-tiles-lean",
+      "https://github.com/jconorgrogan/k230-wang-tiles",
+      "https://github.com/elliotglazer/k230-rocq"
+    ],
+    "keywords": [
+      "Wang tiles",
+      "ZFC consistency",
+      "K230",
+      "Lean 4",
+      "NanoDa",
+      "Elliot Glazer",
+      "Mathematical logic",
+      "Domino problem"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="back-nav" aria-label="Back to home">
+        <a href="/">← Conor Grogan</a>
+      </nav>
+      <h1>ZFC Wang Tiles: 11,487 Unseeded Full-Plane &amp; 975 Seeded Half-Plane Tiles</h1>
+      <div class="article-meta">
+        <span>Mathematical Logic &amp; Tilings</span>
+        <span>Lean 4 + NanoDa</span>
+        <span>11,487 Full-Plane / 975 Seeded</span>
+      </div>
+      <p class="article-lead">Two Wang-tile constructions encoding Elliot Glazer's 230-state <code>K230</code> Turing machine: a Lean 4 formalization of 11,487 unseeded full-plane tiles on <code>Z^2</code> (<code>K230Verification.exact_11487_equivalence</code>) and a compact 975-tile seeded half-plane compiler.</p>
+    </header>
+
+    <main>
+      <article>
+        <section aria-labelledby="results">
+          <h2 id="results">Verified Specifications</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Construction</th>
+                  <th>Specification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>11,487 Unseeded Full-Plane Tiles</strong><br><span class="meta">Lean 4 + NanoDa</span></td>
+                  <td><a href="https://github.com/jconorgrogan/k230-wang-tiles-lean"><code>k230-wang-tiles-lean</code></a>: Lean 4 theorem <code>K230Verification.exact_11487_equivalence</code> (<code>FinalEquivalence.lean</code>) proving that <code>11,487</code> distinct translated-only Wang tiles tile the full integer plane <code>Z^2</code> with no seed tile, distinguished origin, or boundary condition iff <code>K230</code> never halts from its blank initial tape. <code>0</code> <code>sorry</code>, <code>0</code> custom axioms, <code>0</code> <code>native_decide</code>, standard axioms only (<code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>), <code>124</code> Lean modules; passed <code>leanchecker</code>, strict <code>NanoDa</code> replay, and GitHub Actions Palomar mechanical preflight on <code>2026-10-24</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>975 Seeded Half-Plane Tiles</strong><br><span class="meta">Compact Compiler</span></td>
+                  <td><a href="https://github.com/jconorgrogan/k230-wang-tiles"><code>k230-wang-tiles</code></a>: compact compiler mapping <code>K230</code> into <code>975</code> unit-square Wang tiles with one origin seed tile (no rotations or reflections; <code>k230_tiles.tsv</code> SHA-256 <code>0f8fc7689c2b7550bdd725a25a483696d056d59d75961c023a493f1e16546683</code>). Verified via <code>8,561</code> SAT machine checks (<code>0</code> mismatches), exact <code>BB(3)</code>/<code>BB(4)</code> champions, and <code>20,000</code> space-time rows / <code>800,100,000</code> (<code>800.1M</code>) edge matches against direct <code>K230</code> execution.</td>
+                </tr>
+                <tr>
+                  <td><strong>Source Machine (<code>K230</code>)</strong></td>
+                  <td>Elliot Glazer's 230-state, 2-symbol <code>K230</code> Turing machine (<a href="https://github.com/elliotglazer/k230-rocq"><code>elliotglazer/k230-rocq</code></a>), whose separate Rocq formalization links <code>K230</code> halting to <code>ZFC |- bot</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="formal-statement">
+          <h2 id="formal-statement">Formal Statement (<code>FinalEquivalence.lean</code>)</h2>
+          <pre><code>-- FinalEquivalence.lean (namespace K230Verification)
+theorem exact_11487_equivalence :
+    exactFullPlaneTiles.length = 11487 ∧ exactFullPlaneTiles.Nodup ∧
+      (ExactPlane ↔ K230NeverHalts)</code></pre>
+        </section>
+
+        <section aria-labelledby="verification">
+          <h2 id="verification">Reproduction &amp; Sources</h2>
+          <ul class="bullet-list">
+            <li><strong>11,487-tile Lean 4 proof:</strong> <a href="https://github.com/jconorgrogan/k230-wang-tiles-lean">github.com/jconorgrogan/k230-wang-tiles-lean</a></li>
+            <li><strong>975-tile compiler &amp; verifier:</strong> <a href="https://github.com/jconorgrogan/k230-wang-tiles">github.com/jconorgrogan/k230-wang-tiles</a></li>
+            <li><strong>Source machine (<code>k230.tm</code>):</strong> <a href="https://github.com/elliotglazer/k230-rocq">github.com/elliotglazer/k230-rocq</a> (<code>k230.tm</code> is not redistributed because Glazer's repository carries no license)</li>
+          </ul>
+          <pre><code># 1. Verify the 11,487 unseeded full-plane Lean 4 + NanoDa proof
+git clone https://github.com/jconorgrogan/k230-wang-tiles-lean.git
+cd k230-wang-tiles-lean
+bash build-serial.sh
+bash verify-proof.sh FinalEquivalence
+lake comparator --config comparator.json
+
+# 2. Verify the 975 seeded half-plane compiler &amp; 20,000-row trace
+git clone https://github.com/jconorgrogan/k230-wang-tiles.git
+cd k230-wang-tiles
+git clone https://github.com/elliotglazer/k230-rocq
+shasum -a 256 k230-rocq/machine/k230.tm
+# Expected: e7ccbcec074534cfd955f0ab94d16f13594e81974074309dc2ce663b9dfd7ba8
+python3 tm2wang.py k230-rocq/machine/k230.tm k230_tiles.tsv
+python3 certify_rows.py k230-rocq/machine/k230.tm 20000
+pip install python-sat &amp;&amp; python3 verify.py champions</code></pre>
+        </section>
+
+        <section aria-labelledby="caveats">
+          <h2 id="caveats">Scope &amp; Caveats</h2>
+          <div class="caveat-box">
+            <ul class="bullet-list">
+              <li><strong>Mechanical preflight vs Palomar registration:</strong> <code>k230-wang-tiles-lean</code> passed Lean elaboration, <code>leanchecker</code>, strict <code>NanoDa</code> replay, and the GitHub Actions Palomar mechanical preflight on <code>2026-10-24</code>, but is not Palomar-registered yet; no Palomar acceptance is claimed.</li>
+              <li><strong>Inherited <code>K230 &lt;-&gt; Con(ZFC)</code> equivalence:</strong> Neither repository re-proves ZFC consistency or <code>K230 &lt;-&gt; Con(ZFC)</code> inside Lean; the equivalence between <code>K230</code> halting and <code>ZFC |- bot</code> is inherited from Elliot Glazer's separate Rocq proof (<code>elliotglazer/k230-rocq</code>).</li>
+              <li><strong>Seeded vs unseeded boundaries:</strong> The <code>975</code>-tile construction requires a fixed origin seed tile on the half-plane <code>Z x N</code> and audits compiler fidelity via <code>8,561</code> SAT checks and <code>20,000</code> rows (<code>800.1M</code> edge matches, not a proof of ZFC consistency). The <code>11,487</code>-tile Lean theorem removes all seed and boundary conditions on the full plane <code>Z^2</code> specifically for <code>K230</code>.</li>
+              <li><strong>AI provenance &amp; review:</strong> AI proving and coding systems made substantive contributions under Conor Grogan's direction; the <code>11,487</code>-tile proof is mechanically checked by Lean, <code>leanchecker</code>, and <code>NanoDa</code> using standard axioms only, and neither repository has undergone human journal peer review.</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+
+      <nav class="page-nav" aria-label="Adjacent findings">
+        <a href="/findings/prime-minor-arcs/">← Prime Minor Arcs 2/15</a>
+        <a href="/findings/bitcoin-whitepaper-pdf-crack/">Next: Bitcoin Whitepaper PDF Crack →</a>
+      </nav>
+    </main>
+
+    <footer>
+      <span>Conor Grogan</span>
+      <span class="footer-links">
+        <a href="/">Home</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Atom</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitcoin Whitepaper PDF /ID Preimage Crack (All 3 Original Editions, 384/384 Bits) | Conor Grogan</title>
+  <meta name="description" content="OpenOffice 2.4 hashed the Windows temp path (including the Windows username by default) into PDF /ID trailers. Cracking all 384 bits across all three original Bitcoin whitepaper PDFs resolved all three to d:\tmp\... with zero username exposed.">
+  <meta name="author" content="Conor Grogan">
+  <meta name="robots" content="index, follow, max-snippet:-1">
+  <link rel="canonical" href="https://jconorgrogan.github.io/findings/bitcoin-whitepaper-pdf-crack/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="Conor Grogan Findings" href="https://jconorgrogan.github.io/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bitcoin Whitepaper PDF /ID Preimage Crack (All 3 Original Editions, 384/384 Bits)">
+  <meta property="og:description" content="OpenOffice 2.4 hashed the Windows temp path into the PDF /ID trailer. Cracking all 384 bits across all three original Bitcoin whitepaper PDFs resolved all three to d:\tmp\... with zero Windows username exposed.">
+  <meta property="og:url" content="https://jconorgrogan.github.io/findings/bitcoin-whitepaper-pdf-crack/">
+  <meta property="og:site_name" content="Conor Grogan">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:modified_time" content="2026-12-26">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@jconorgrogan">
+  <meta name="twitter:creator" content="@jconorgrogan">
+  <meta name="twitter:title" content="Bitcoin Whitepaper PDF /ID Preimage Crack (384/384 Bits)">
+  <meta name="twitter:description" content="Exact OpenOffice 2.4 MD5 /ID preimages across all three original Bitcoin whitepaper PDFs (384/384 bits); all three resolve to d:\tmp\... with zero username exposed.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://jconorgrogan.github.io/findings/bitcoin-whitepaper-pdf-crack/#article",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jconorgrogan.github.io/findings/bitcoin-whitepaper-pdf-crack/"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://jconorgrogan.github.io/#website",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/"
+    },
+    "inLanguage": "en",
+    "headline": "Bitcoin Whitepaper PDF /ID Preimage Crack (All 3 Original Editions, 384/384 Bits)",
+    "description": "Exact OpenOffice.org 2.4 Win32 MD5 preimages matching all 384 bits of the PDF /ID trailers across the Oct 2008 draft, Nov 2008 COPA Exhibit NB1, and Mar 2009 bitcoin.pdf; all three resolved to d:\\tmp\\... with zero Windows username exposed.",
+    "url": "https://jconorgrogan.github.io/findings/bitcoin-whitepaper-pdf-crack/",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "@id": "https://jconorgrogan.github.io/#person",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/",
+      "sameAs": "https://orcid.org/0009-0000-9262-2437"
+    },
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://jconorgrogan.github.io/#person",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/"
+    },
+    "isBasedOn": "https://github.com/jconorgrogan/bitcoin-whitepaper-pdf-id-verifier",
+    "keywords": [
+      "Bitcoin whitepaper",
+      "PDF forensics",
+      "OpenOffice 2.4",
+      "MD5 preimage",
+      "Satoshi Nakamoto",
+      "COPA Exhibit NB1"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="back-nav" aria-label="Back to home">
+        <a href="/">← Conor Grogan</a>
+      </nav>
+      <h1>Bitcoin Whitepaper PDF /ID Preimage Crack (All 3 Original Editions)</h1>
+      <div class="article-meta">
+        <span>Cryptography &amp; Forensics</span>
+        <span>384/384 Bits Verified Offline</span>
+      </div>
+      <p class="article-lead">OpenOffice.org 2.4 on Windows hashed your temporary file path (which by default included your Windows username under <code>C:\Documents and Settings\&lt;USERNAME&gt;\Local Settings\Temp\...</code>) into every exported PDF's <code>/ID</code> trailer. Cracking all 384 bits across all three original Bitcoin whitepaper PDFs checked whether Satoshi leaked a Windows username, and all three resolved to <code>d:\tmp\...</code> with zero username exposed.</p>
+    </header>
+
+    <main>
+      <article>
+        <section aria-labelledby="results">
+          <h2 id="results">Recovered Preimages</h2>
+          <div class="table-wrap">
+            <table class="data-table-mono">
+              <thead>
+                <tr>
+                  <th>Edition</th>
+                  <th>Creation Date</th>
+                  <th>Temp URL &amp; UTC TimeValue</th>
+                  <th class="num">64 Hz Tick</th>
+                  <th>128-Bit <code>/ID</code> = MD5</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Draft (<code>oct03</code>)</strong><br><span class="meta">183,697 B</span></td>
+                  <td>Oct 3, 2008<br><code>D:20081003134958-07'00'</code></td>
+                  <td><code>file:///d:/tmp/svi9d.tmp/svial.tmp</code><br><code>(1223066998, 140000000)</code></td>
+                  <td class="num">9 (140 ms)</td>
+                  <td><code>BBD1C86BA0031ECDEFBD1FEDE45329B2</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Exhibit NB1 (<code>nov11</code>)</strong><br><span class="meta">184,366 B</span></td>
+                  <td>Nov 11, 2008<br><code>D:20081111080034-08'00'</code></td>
+                  <td><code>file:///d:/tmp/svnpe.tmp/sv55.tmp</code><br><code>(1226419234, 828000000)</code></td>
+                  <td class="num">53 (828 ms)</td>
+                  <td><code>693BFE527899A65C197B4CD42561A6C4</code></td>
+                </tr>
+                <tr>
+                  <td><strong><code>bitcoin.pdf</code> (<code>mar24</code>)</strong><br><span class="meta">184,292 B</span></td>
+                  <td>Mar 24, 2009<br><code>D:20090324113315-06'00'</code></td>
+                  <td><code>file:///d:/tmp/sv32m.tmp/sv33g.tmp</code><br><code>(1237915995, 203000000)</code></td>
+                  <td class="num">13 (203 ms)</td>
+                  <td><code>CA1B0A44BD542453BEF918FFCD46DC04</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>Search-space reduction:</strong> OpenOffice's deterministic base-26 temp-name generator (<code>sv*.tmp/sv*.tmp</code>) paired with the 64 Hz Windows clock grid (64 discrete millisecond slots per recorded second) narrowed the unknown entropy enough to brute-force exact 128-bit MD5 preimages against candidate temp directories.</li>
+            <li><strong>Hash input (<code>PDFWriterImpl::setDocInfo</code>):</strong> 8-byte little-endian UTC <code>TimeValue</code> + UTF-16LE temp URL (no BOM/NUL) + UTF-16BE hex <code>Creator</code> (<code>Writer</code>), <code>Producer</code> (<code>OpenOffice.org 2.4</code>), and ASCII <code>/CreationDate</code>.</li>
+            <li><strong>Additional checks:</strong> Bundled PDF SHA-256 digests and internal OpenOffice <code>/DocChecksum</code> MD5 digests verify bit for bit.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="verification">
+          <h2 id="verification">Offline Verification &amp; Source</h2>
+          <ul class="bullet-list">
+            <li><strong>Repository:</strong> <a href="https://github.com/jconorgrogan/bitcoin-whitepaper-pdf-id-verifier">github.com/jconorgrogan/bitcoin-whitepaper-pdf-id-verifier</a></li>
+            <li><strong>Runtime:</strong> Python 3.9+ stdlib only, offline, &lt; 1s; cross-checks RFC 1321 MD5 against a direct port of OpenOffice's <code>sal/rtl/source/digest.c</code>.</li>
+          </ul>
+          <pre><code>git clone https://github.com/jconorgrogan/bitcoin-whitepaper-pdf-id-verifier.git
+cd bitcoin-whitepaper-pdf-id-verifier
+python3 verify.py
+# Expected: 3/3 IDs, 384/384 bits verified
+
+(cd pdfs &amp;&amp; shasum -a 256 -c SHA256SUMS.txt)</code></pre>
+        </section>
+
+        <section aria-labelledby="caveats">
+          <h2 id="caveats">Scope &amp; Caveats</h2>
+          <div class="caveat-box">
+            <ul class="bullet-list">
+              <li><strong>No username exposed:</strong> All three temp paths reside under <code>d:\tmp\...</code> rather than <code>C:\Documents and Settings\&lt;USERNAME&gt;\Local Settings\Temp\...</code>; none of the three PDFs includes an <code>/Author</code> field.</li>
+              <li><strong>Not a signature or authorship proof:</strong> A PDF <code>/ID</code> is an unsigned metadata hash; matching 384 bits confirms consistent OpenOffice 2.4 export formatting (including COPA Exhibit NB1) but cannot prove authorship or chain of custody.</li>
+              <li><strong>Not a single-device or hardware proof:</strong> Offsets (140, 828, 203 ms) are compatible with 64 Hz ticks (e.g. Windows XP ACPI multiprocessor HAL timer) but do not prove a single physical device, CPU count, or bare-metal vs VM host.</li>
+              <li><strong>Ambiguous intent:</strong> Using <code>d:\tmp</code> is compatible with both routine developer setup and deliberate operational security.</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+
+      <nav class="page-nav" aria-label="Adjacent findings">
+        <a href="/findings/zfc-wang-tiles/">← ZFC Wang Tiles</a>
+        <a href="/findings/risc-zero-soundness-bug/">Next: RISC Zero Soundness Flaw →</a>
+      </nav>
+    </main>
+
+    <footer>
+      <span>Conor Grogan</span>
+      <span class="footer-links">
+        <a href="/">Home</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Atom</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

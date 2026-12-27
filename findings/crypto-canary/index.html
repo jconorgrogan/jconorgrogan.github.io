@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto Canary: Live Bitcoin Quantum Exposure Monitor | Conor Grogan</title>
+  <meta name="description" content="Live 24/7 monitor tracking 43,053 public Bitcoin canary addresses and chain-wide public-key exposure (64.10% of circulating BTC unexposed at block 978,177) with open JSON and Atom feeds.">
+  <meta name="author" content="Conor Grogan">
+  <meta name="robots" content="index, follow, max-snippet:-1">
+  <link rel="canonical" href="https://jconorgrogan.github.io/findings/crypto-canary/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="Conor Grogan Findings" href="https://jconorgrogan.github.io/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Crypto Canary: Live Bitcoin Quantum Exposure Monitor">
+  <meta property="og:description" content="24/7 early-warning monitor tracking 43,053 public Bitcoin canary addresses and chain-wide public-key exposure with open JSON and Atom feeds.">
+  <meta property="og:url" content="https://jconorgrogan.github.io/findings/crypto-canary/">
+  <meta property="og:site_name" content="Conor Grogan">
+  <meta property="article:published_time" content="2026-11-15">
+  <meta property="article:modified_time" content="2026-12-26">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@jconorgrogan">
+  <meta name="twitter:creator" content="@jconorgrogan">
+  <meta name="twitter:title" content="Crypto Canary: Live Bitcoin Quantum Exposure Monitor">
+  <meta name="twitter:description" content="Tracks 43,053 public Bitcoin canary addresses and chain-wide public-key exposure (64.10% unexposed at block 978,177) with open JSON/Atom feeds.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://jconorgrogan.github.io/findings/crypto-canary/#article",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jconorgrogan.github.io/findings/crypto-canary/"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://jconorgrogan.github.io/#website",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/"
+    },
+    "inLanguage": "en",
+    "headline": "Crypto Canary: Live Bitcoin Quantum Exposure Monitor",
+    "description": "Live 24/7 monitor tracking 43,053 public Bitcoin canary addresses (Patoshi blocks, burn addresses, vaults, puzzles) and exact chain-wide public-key exposure with open JSON and Atom feeds.",
+    "url": "https://jconorgrogan.github.io/findings/crypto-canary/",
+    "datePublished": "2026-11-15",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "@id": "https://jconorgrogan.github.io/#person",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/",
+      "sameAs": "https://orcid.org/0009-0000-9262-2437"
+    },
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://jconorgrogan.github.io/#person",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/"
+    },
+    "isBasedOn": [
+      "https://jconorgrogan.github.io/crypto-canary/",
+      "https://github.com/jconorgrogan/crypto-canary"
+    ],
+    "keywords": [
+      "Bitcoin quantum exposure",
+      "Public-key exposure",
+      "Patoshi",
+      "Burn addresses",
+      "On-chain monitoring",
+      "Elliptic-curve security"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="back-nav" aria-label="Back to home">
+        <a href="/">← Conor Grogan</a>
+      </nav>
+      <h1>Crypto Canary: Live Bitcoin Quantum Exposure Monitor</h1>
+      <div class="article-meta">
+        <span>On-Chain Monitoring</span>
+        <span>43,053 Public Canary Addresses</span>
+        <span>Open Feeds</span>
+      </div>
+      <p class="article-lead">24/7 early-warning monitor tracking 43,053 public Bitcoin canary addresses and chain-wide public-key exposure snapshots with open JSON and Atom feeds.</p>
+    </header>
+
+    <main>
+      <article>
+        <section aria-labelledby="results">
+          <h2 id="results">Key Verified Metrics &amp; Snapshot</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Published Snapshot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Canary Registry</strong></td>
+                  <td><code>43,053</code> public Tier 0-6 Bitcoin addresses (burn cohorts, Patoshi blocks, dormant historical funds, vaults, puzzles) + separate <code>135</code>-address BTC/ETH balance sweep</td>
+                </tr>
+                <tr>
+                  <td><strong>Unexposed BTC Supply</strong></td>
+                  <td>Block <code>978,177</code> (Nov 2026): <code>64.10%</code> of circulating supply (<code>12.90M BTC</code>) had no recorded on-chain public-key exposure</td>
+                </tr>
+                <tr>
+                  <td><strong>Exposure Accounting</strong></td>
+                  <td>Separates outputs with raw on-chain public keys (P2PK, Taproot key-path, reused P2PKH/P2WPKH) and aggregates exposed BTC above cost-per-key thresholds</td>
+                </tr>
+                <tr>
+                  <td><strong>Alert Levels</strong></td>
+                  <td>Rule-based escalation <code>0</code> (No flagged events) through <code>3</code> (High alert) by destination scripts, Taproot witness paths, and Patoshi nonce bytes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="verification">
+          <h2 id="verification">Live Dashboard, Feeds &amp; Source</h2>
+          <ul class="bullet-list">
+            <li><strong>Live Dashboard:</strong> <a href="https://jconorgrogan.github.io/crypto-canary/">jconorgrogan.github.io/crypto-canary/</a></li>
+            <li><strong>Repository:</strong> <a href="https://github.com/jconorgrogan/crypto-canary">github.com/jconorgrogan/crypto-canary</a></li>
+            <li><strong>CORS-Enabled Feeds:</strong> <a href="https://jconorgrogan.github.io/crypto-canary/api/live-heartbeat.json">live-heartbeat.json</a>, <a href="https://jconorgrogan.github.io/crypto-canary/api/exposure.json">exposure.json</a>, <a href="https://jconorgrogan.github.io/crypto-canary/api/status.json">status.json</a>, <a href="https://jconorgrogan.github.io/crypto-canary/api/notable_lookup.json">notable_lookup.json</a>, <a href="https://jconorgrogan.github.io/crypto-canary/feed.xml">Atom 1.0 feed</a></li>
+          </ul>
+          <pre><code>git clone https://github.com/jconorgrogan/crypto-canary.git
+cd crypto-canary
+pip install -r requirements-test.txt
+python3 -m unittest discover -s tests -v</code></pre>
+        </section>
+
+        <section aria-labelledby="caveats">
+          <h2 id="caveats">Scope &amp; Caveats</h2>
+          <div class="caveat-box">
+            <ul class="bullet-list">
+              <li><strong>Movement is not proof of compromise:</strong> On-chain movement from a dormant or puzzle address triggers manual investigation, never standalone proof of elliptic-curve or quantum key breakage.</li>
+              <li><strong>Exposure accounting nuance:</strong> Upper-bound table applies one key's cost per funded address; output-type breakdowns below 1 BTC are reported as minimum address counts.</li>
+              <li><strong>Privacy boundary:</strong> Static snapshots expose individual lookup records for public cohorts only and strictly aggregate figures for non-public watch cohorts.</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+
+      <nav class="page-nav" aria-label="Adjacent findings">
+        <a href="/findings/risc-zero-soundness-bug/">← RISC Zero Soundness Flaw</a>
+      </nav>
+    </main>
+
+    <footer>
+      <span>Conor Grogan</span>
+      <span class="footer-links">
+        <a href="/">Home</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Atom</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RISC Zero rv32im Memory-Paging Soundness Flaw (v2.0.0-v3.1.0) | Conor Grogan</title>
+  <meta name="description" content="Missing per-mode curIdx domain bounds in RISC Zero rv32im PoseidonPaging (zirgen inst_p2.zir) paired with unconstrained MemoryPageOut replacement data; reported Nov 24, 2026 and patched Dec 15, 2026 in v3.2.0.">
+  <meta name="author" content="Conor Grogan">
+  <meta name="robots" content="index, follow, max-snippet:-1">
+  <link rel="canonical" href="https://jconorgrogan.github.io/findings/risc-zero-soundness-bug/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="Conor Grogan Findings" href="https://jconorgrogan.github.io/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RISC Zero rv32im Memory-Paging Soundness Flaw (v2.0.0-v3.1.0)">
+  <meta property="og:description" content="Missing per-mode curIdx domain bounds in rv32im PoseidonPaging (zirgen inst_p2.zir) combined with unconstrained MemoryPageOut replacement data, patched Dec 15, 2026 in RISC Zero v3.2.0.">
+  <meta property="og:url" content="https://jconorgrogan.github.io/findings/risc-zero-soundness-bug/">
+  <meta property="og:site_name" content="Conor Grogan">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:modified_time" content="2026-12-26">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@jconorgrogan">
+  <meta name="twitter:creator" content="@jconorgrogan">
+  <meta name="twitter:title" content="RISC Zero rv32im Memory-Paging Soundness Flaw (v2.0.0-v3.1.0)">
+  <meta name="twitter:description" content="Missing per-mode Merkle index bounds in RISC Zero rv32im PoseidonPaging (inst_p2.zir), reported Nov 24, 2026 and patched Dec 15, 2026 in v3.2.0.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://jconorgrogan.github.io/findings/risc-zero-soundness-bug/#article",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jconorgrogan.github.io/findings/risc-zero-soundness-bug/"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "@id": "https://jconorgrogan.github.io/#website",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/"
+    },
+    "inLanguage": "en",
+    "headline": "RISC Zero rv32im Memory-Paging Soundness Flaw (v2.0.0-v3.1.0)",
+    "description": "Missing per-mode curIdx domain bounds in RISC Zero rv32im PoseidonPaging (zirgen inst_p2.zir) paired with unconstrained MemoryPageOut output; reported Nov 24, 2026 and patched Dec 15, 2026 in v3.2.0.",
+    "url": "https://jconorgrogan.github.io/findings/risc-zero-soundness-bug/",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "@id": "https://jconorgrogan.github.io/#person",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/",
+      "sameAs": "https://orcid.org/0009-0000-9262-2437"
+    },
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://jconorgrogan.github.io/#person",
+      "name": "Conor Grogan",
+      "url": "https://jconorgrogan.github.io/"
+    },
+    "citation": [
+      "https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4",
+      "https://github.com/risc0/zirgen/security/advisories/GHSA-ch2h-hq7p-7w22",
+      "https://github.com/risc0/risc0-ethereum/security/advisories/GHSA-q269-jqj2-29mg",
+      "https://github.com/risc0/zirgen/commit/4ecf5f4b02ef11bbb21ca9f86bf2a6041fccb7d4"
+    ],
+    "keywords": [
+      "RISC Zero",
+      "zkVM security",
+      "Soundness vulnerability",
+      "rv32im",
+      "PoseidonPaging",
+      "MemoryPageOut",
+      "GHSA-2hwm-f3w3-mqh4"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="back-nav" aria-label="Back to home">
+        <a href="/">← Conor Grogan</a>
+      </nav>
+      <h1>RISC Zero rv32im Memory-Paging Soundness Flaw (v2.0.0-v3.1.0)</h1>
+      <div class="article-meta">
+        <span>Zero-Knowledge Security</span>
+        <span>Reported Nov 24, 2026</span>
+        <span>Patched Dec 15, 2026 (v3.2.0)</span>
+      </div>
+      <p class="article-lead">Missing per-mode <code>curIdx</code> domain bounds in RISC Zero's <code>rv32im</code> memory paging circuit (<code>PoseidonPaging</code> in <code>zirgen/circuit/rv32im/v2/dsl/inst_p2.zir</code>), paired with unconstrained <code>MemoryPageOut</code> replacement data, allowed arbitrary receipt forgery across <code>v2.0.0</code> through <code>v3.1.0</code>.</p>
+    </header>
+
+    <main>
+      <article>
+        <section aria-labelledby="root-cause">
+          <h2 id="root-cause">Technical Root Cause</h2>
+          <p>RISC Zero's <code>rv32im</code> v2/v3 circuit maps 4 GiB of guest RAM (<code>2^22</code> pages of 256 words) and its depth-22 Poseidon2 Merkle tree into a single flat word-address space over the Baby Bear prime field (<code>P = 2^31 - 2^27 + 1</code>). In <code>zirgen/circuit/rv32im/v2/dsl/inst_p2.zir</code>, <code>PoseidonPaging</code> walks tree nodes and leaf pages using a mode (<code>LoadNode</code>, <code>LoadPage</code>, <code>LoadDone</code>, <code>StorePage</code>, <code>StoreNode</code>, <code>StoreDone</code>) and an index <code>curIdx</code>, checking <code>IsU24(curIdx)</code> and index monotonicity but omitting disjoint per-mode domain bounds (<code>[1, 2^22)</code> for internal nodes vs <code>[2^22, 2^23)</code> for leaf pages). Supplying a node index to a <code>StorePage</code> step (or a page index to a node step) causes the page base expression <code>(curIdx - 2^22) * 256 (mod P)</code> to wrap across the field and alias memory addresses holding internal Merkle digests near the tree root.</p>
+          <p>In <code>mem.zir</code>, <code>MemoryPageOut</code> leaves its written replacement data unconstrained by design so each paged-out word closes its LogUp memory cycle back to its initial <code>MemoryPageIn</code> value. That design is sound only when each word address is paged out at most once. Because cross-mode index aliasing lets an aliased <code>StorePage</code> and a subsequent <code>StoreNode</code> both execute <code>MemoryPageOut</code> on the same internal Merkle node words, a dishonest prover can inject an arbitrary internal Merkle digest into the root hash and choose the segment's post-state. Chaining into an honest terminating segment yields valid STARK, succinct, Groth16, and on-chain receipts for any arbitrary <code>ImageID</code>, journal digest, and exit code.</p>
+        </section>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">Disclosure &amp; Remediation Timeline</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Milestone</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nowrap"><strong>2026-11-24</strong></td>
+                  <td>Read-only static audit of compiled <code>rv32im</code> AIR; vulnerability report submitted to RISC Zero Security (<code>security@risczero.com</code>).</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>2026-11-25</strong></td>
+                  <td>Per-mode <code>curIdx</code> range check committed in <code>risc0/zirgen</code> (<a href="https://github.com/risc0/zirgen/commit/4ecf5f4b02ef11bbb21ca9f86bf2a6041fccb7d4"><code>4ecf5f4b02</code></a>): nodes bounded to <code>[1, 2^22 - 1]</code>, pages to <code>[2^22, 2^23 - 1]</code>, <code>LoadDone</code> to <code>2^23</code>, and <code>StoreDone</code> to <code>0</code>.</td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><strong>2026-12-15</strong></td>
+                  <td>Fix published in <a href="https://github.com/risc0/risc0/releases/tag/v3.2.0">RISC Zero <code>v3.2.0</code></a> across all three GHSAs with a new Groth16 trusted setup (<code>2026-12-01.1</code>) and rotated on-chain verifier selector <code>0x2f34b762</code> (superseding <code>0xe71e6620</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>Affected versions:</strong> RISC Zero <code>v2.0.0</code> through <code>v3.1.0</code>. Circuit source in <code>zirgen</code> (<code>inst_p2.zir</code>), compiled into <code>risc0</code>'s <code>rv32im</code> circuit; forged proofs were accepted by <code>risc0-ethereum</code>'s <code>RiscZeroGroth16Verifier</code> (the Solidity verifier contract itself had no bug).</li>
+            <li><strong>Public advisories:</strong> <a href="https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4">GHSA-2hwm-f3w3-mqh4</a> (<code>risc0</code>), <a href="https://github.com/risc0/zirgen/security/advisories/GHSA-ch2h-hq7p-7w22">GHSA-ch2h-hq7p-7w22</a> (<code>zirgen</code>), <a href="https://github.com/risc0/risc0-ethereum/security/advisories/GHSA-q269-jqj2-29mg">GHSA-q269-jqj2-29mg</a> (<code>risc0-ethereum</code>).</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="caveats">
+          <h2 id="caveats">Scope &amp; Caveats</h2>
+          <div class="caveat-box">
+            <ul class="bullet-list">
+              <li><strong>Three-defect advisory bundle:</strong> <code>GHSA-2hwm-f3w3-mqh4</code>, <code>GHSA-ch2h-hq7p-7w22</code>, and <code>GHSA-q269-jqj2-29mg</code> patch three independent soundness defects in <code>v3.2.0</code>: (1) <code>rv32im</code> <code>PoseidonPaging</code>, (2) recursion micro-ops (<code>INV</code> / <code>IS_ZERO</code> / <code>READ_IOP_BODY</code>), and (3) <code>stark_verify.circom</code> Baby Bear range checks. Conor Grogan's report covers solely the <code>rv32im</code> <code>PoseidonPaging</code> defect.</li>
+              <li><strong>Advisory credit field:</strong> The published GitHub advisories list no external researcher credits (<code>credits</code> field is empty); no official GHSA credit attribution is claimed.</li>
+              <li><strong>Remediated status:</strong> Upgrading to RISC Zero <code>v3.2.0</code> and rotating to the <code>0x2f34b762</code> Groth16 verifier remediates the issue. No exploit code or proof-forgery artifact is published here.</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+
+      <nav class="page-nav" aria-label="Adjacent findings">
+        <a href="/findings/bitcoin-whitepaper-pdf-crack/">← Bitcoin Whitepaper PDF Crack</a>
+        <a href="/findings/crypto-canary/">Next: Crypto Canary →</a>
+      </nav>
+    </main>
+
+    <footer>
+      <span>Conor Grogan</span>
+      <span class="footer-links">
+        <a href="/">Home</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/feed.xml">Atom</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

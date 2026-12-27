@@ -1,0 +1,243 @@
+# Conor Grogan: Complete Reference Index
+
+Canonical URL: https://jconorgrogan.github.io/
+Last Updated: 2026-12-26
+
+## Work / Education & Profiles
+
+- Senior Director @ Coinbase (2020 - Present)
+- Bridgewater Associates (2008 - 2020)
+- Dartmouth College (2010)
+- X: https://x.com/jconorgrogan
+- GitHub: https://github.com/jconorgrogan
+- ORCID: https://orcid.org/0009-0000-9262-2437
+
+---
+
+## Selected Press
+
+1. Crypto's Indiana Jones? Conor Grogan helps recover $322K of once-lost crypto
+   - https://cointelegraph.com/news/coinbase-conor-grogan-uncovers-thousands-lost-etc
+2. Exclusive: Coinbase's Conor Grogan on how he's reuniting users with lost crypto ($10M+ recovered)
+   - https://protos.com/exclusive-coinbases-conor-grogan-on-reuniting-users-with-lost-crypto/
+3. Found: The last Bitcoin that Satoshi Nakamoto ever moved (2014 CaVirtEx link; indirect multi-hop on-chain trail, not proof Satoshi owned or controlled the exchange account)
+   - https://www.theblock.co/post/339214/satoshi-bitcoin-2014
+   - https://www.forbes.com/sites/digital-assets/2025/02/10/new-evidence-could-be-about-to-blow-up-the-mystery-of-bitcoins-satoshi-nakamoto/
+4. Coinbase Director Conor Grogan estimates Alameda Research minted some $40B of USDT
+   - https://www.benzinga.com/markets/cryptocurrency/23/10/35165252/coinbase-director-conor-grogan-estimates-alameda-research-minted-some-40b-of-usdt
+   - https://www.bloomberg.com/news/articles/2023-10-30/bankman-fried-trial-renews-speculation-about-alameda-s-tether-usdt-pile
+5. Coinbase exec claims to identify 430 bitcoin associated with Ross Ulbricht, untouched for 13 years
+   - https://www.theblock.co/news/ecosystems/2025-01-22-ross-ulbricht-untouched-bitcoin-336354
+6. Crypto.com accidentally sent $400 million to wrong recipient
+   - https://www.theverge.com/2022/11/13/23456044/crypto-dot-com-accidentally-sent-400-million-wrong-recipent-ethereum
+7. Coinbase's Conor Grogan dumps Ethereum contract into OpenAI GPT-4, finds multiple vulnerabilities
+   - https://uk.investing.com/news/cryptocurrency-news/coinbases-conor-grogan-dumps-ethereum-contract-into-openai-gpt4--finds-multiple-vulnerabilities-2951326
+
+---
+
+## Selected Citations
+
+1. U.S. House: $TRUMP / $MELANIA day-1 onchain fee estimate cited on Rep. Auchincloss's house.gov page
+   - https://auchincloss.house.gov/media/in-the-news/democratic-lawmakers-ask-regulators-to-look-into-donald-and-melania-trump-meme-coins
+2. U.S. federal court: cited in Real v. Yuga Labs class-action complaint (C.D. Cal., Doc. 179)
+   - https://www.courthousenews.com/wp-content/uploads/2025/10/real-v-yuga-labs-second-amended-complaint.pdf
+3. Analytic Number Theory Exponent Database (Tao et al.): Lean proof code adapted and credited
+   - https://github.com/teorth/expdb/blob/main/Expdb/Mathlib/NonstationaryPhase.lean
+4. ICLR 2024: Tensor Trust cites Grogan (2023) GPT-3.5 repetition-loop break
+   - https://arxiv.org/abs/2311.01011
+5. UC Berkeley doctoral dissertation (2024): GPT-3.5 repetition-loop break cited
+   - https://www2.eecs.berkeley.edu/Pubs/TechRpts/2024/EECS-2024-188.html
+6. Mark Lewko: Lean proofs adapted and credited in his Palomar-registered 39/17 zero-density result
+   - https://palomar-registry.org/entry?id=PALOMAR-2026-10-11-000010&version=1
+7. Peer-reviewed journal: Intereconomics (2025)
+   - https://doi.org/10.2478/ie-2025-0030
+8. Technical University of Munich doctoral dissertation (2023): cited on blockchain vanity-address gas savings
+   - https://mediatum.ub.tum.de/doc/1705671/document.pdf
+9. Ethereum governance: Lost-ETH figure cited in EIP-8425 and EFRP proposal discussions
+   - https://ethereum-magicians.org/t/eip-8425-secp256k1-retirement-and-account-recovery/29770?page=2
+   - EFRP: https://ethereum-magicians.org/t/ethereum-fund-recovery-protocol-efrp/26433
+
+---
+
+## Reference Note 1: Chess "White = Black" proof: equal legal checkmate boards despite White moving first (+ Chess960 tie broken by 16)
+
+URL: https://jconorgrogan.github.io/findings/chess-white-equals-black/
+Repository: https://github.com/jconorgrogan/checkmate-research
+Published: 2026-12-25 | Modified: 2026-12-26
+
+### Verified Results
+- Under clockless standard legal chess counting (board, turn) (V_board+stm), reachable White-win and Black-win checkmate sets are mirror-identical and W(n, p) = B(n, p) for every piece count 2 <= n <= 32 and pawn count 0 <= p <= 16.
+- A "castling vampire" is a legal checkmate position reachable with White moving first whose color-reversed mirror is unreachable when invisible unused castling rights are retained in the state; the board-only theorem shows every such asymmetry vanishes once checkmates are counted by (board, turn) diagram.
+- Hybrid proof: Lean 4.37.1 (31 files, 42,762 lines, 1,667 zero-sorry theorems, 0 custom axioms, 1,302/1,302 #print axioms; Checkmate.Chess.C13.board_only_master uses only propext and Quot.sound) reduces ~10^44 chess states onto finite boundaries HA_exit, HB1, HB2.
+- Exhaustive C++20 discharges all 16,875/16,875 no-castling frames (28,061,184,465 White-start / 56,122,368,930 reflected boundary exits) and all 8 nonempty simple castling clans (2,336,106,313 paired legal exits) at open = 0 with 0 unpaired checkmates and 0 board-only vampires across 45,025 adversarial mating boards.
+- Independent clean-room verifier (track C15, self-run independent script): 45/45 hostile self-tests, 380/380 manifest SHA-256 digests, 21/21 C4 checksums, 150M+ witness plies replayed in python-chess, 18,943-position reverse-BFS prior-castle exclusion (0 overlaps).
+- Global odd parity: both clockless no-castling (R_0,leg) and board-plus-turn (R_board+stm) reachable state counts are odd (White-start-only interior count 2,079,173,445; 9 closed Buchanan clans sum to 16,367,085,537, odd).
+- Retaining invisible unused castling rights (V_leg) yields 36,268+ one-sided checkmate vampires (shortest in searched families: 20 plies) and exact odd imbalances on complete E31 (+3) and locked GX (+103).
+- Chess960: arrays #65 (BNNBRKQR) and #891 (RQKRBNNB) yield W = 45,402 vs B = 45,418 inside the 4,872,008-state rigid base, transferring an exact global difference W - B = -16 to the full (32, 16) layer across 49,845,260/49,845,260 canonical exits; 10/10 odd KQkq arrays verified; 108 immediate-tie arrays verified in Lean 4.
+- Official FIDE 2023 bounds/censuses: global supply bound gap collapsed 102.83x (lower bound raised 55.44x to 3.06 x 10^32 per winner; upper bound tightened 46.09%); exact 2K+6P census 81,340,116 per winner; 330 disjoint exact 6-piece inventories totaling 746,606,154; retrograde depth 16,349 <= D <= 17,248; draw guaranteed at capture 4.
+- 6 localized beyond-Syzygy 5-to-10-piece Black fortress certificates (142,419 states, 856,038 transitions, 0 leaks), dual-verified in C++20 and python-chess (requires pip install chess==2.0.0) with abstract verifier soundness in Lean 4.
+
+### Scope & Caveats
+- W(n, p) = B(n, p) counts distinct reachable (board, side-to-move) diagrams under clockless standard legal chess (V_board+stm), ignoring unused castling flags at mate. Global W = B across all 16 castling masks under V_leg remains open.
+- Hybrid trust boundary: Lean proves conditional reduction onto HA_exit, HB1, HB2 and 8x8 fivefold-repetition vacuity; billion-state C++20 boundary tables are cross-checked computations archived by SHA-256.
+- AI provenance & review: AI proving and coding agents contributed substantially under Conor Grogan's direction; the Lean reduction is checked independently by the Lean 4.37.1 kernel using standard axioms only, and the C15 verifier is an independent self-run clean-room script rather than an external third-party audit.
+- Under official FIDE 2023 draw rules (V_full), fivefold-repetition vacuity is proved in Lean 4 and 75-move quiet-clock transport is closed for double-pawn pushes and knight/rook capture openings, while single-pawn openings (e.g. 1. e3) remain open.
+- Combinatorial checkmate equality does not solve optimal play; fortress certificates are localized one-sided Black policies from explicit seeds, not full tablebases.
+
+---
+
+## Reference Note 2: 5D aperiodic "Einstein" tile (CLARK, verified across 3 proof kernels) + 4D JACKIE & all-dimension formalization
+
+URL: https://jconorgrogan.github.io/findings/clark-5d-monotile/
+Palomar Registry (CLARK 5D): https://palomar-registry.org/entry?id=PALOMAR-2026-10-07-000006&version=1
+Zenodo DOI (CLARK / odd-prime paper): https://doi.org/10.5281/zenodo.23197680
+All-Dimension Paper (main): https://github.com/jconorgrogan/palomar-chair-verification/blob/main/papers/all-dimensions/aperiodic-monotiles-every-dimension-2026-10-22.pdf
+Repository: https://github.com/jconorgrogan/palomar-chair-verification
+Published: 2026-10-07 | Modified: 2026-12-26
+
+### Verified Results
+- CLARK (5D): explicit keyed hyperchair monotile built from 31 unit 5-cubes (2^5 - 1) and 256 pyramidal keys.
+- Formal statement: PalomarMonotiles.T5_strongAperiodicity : T5StrongClaim in Challenge.lean at commit 5f5ceedee770b76c21e8f1105e5e4e3b84b8d676.
+- Mechanically verified by three proof kernels (Lean, NanoDa, con-ron checking 69,558 declarations, standard axioms only) at commit 5f5ceedee770b76c21e8f1105e5e4e3b84b8d676 (`bash scripts/verify-t5-on-linux.sh`).
+- Strong aperiodicity: every tiling of R^5 by congruent copies has finite full Euclidean symmetry group (<= 3,840), ruling out nonzero translations and infinite-order screw/glide symmetries (trivial symmetry not asserted).
+- JACKIE (4D) & all dimensions (d >= 2): on main, JACKIE (4D keyed product of two planar carriers with 56 pyramidal keys) and a Lean-compiled translation-aperiodicity construction covering every dimension d >= 2 (papers/all-dimensions/aperiodic-monotiles-every-dimension-2026-10-22.pdf); companion branch verification/prime-three-mod-four-20261013 builds translation-aperiodic keyed-chair monotiles in every prime dimension p = 3 (mod 4).
+
+### Scope & Caveats
+- Palomar Registry PALOMAR-2026-10-07-000006 records mechanical kernel verification and automated review, not human mathematical peer review or novelty certification. AI systems made substantive contributions.
+- Prior art: Adam Scherlis (Sept 2026) holds prior art for the 4D 56-keyed product and the all-dimension aperiodic monotile program; Tsiokos introduced the 3D keyed-chair construction (Chair44, arXiv 2609.19214).
+- Strict registry boundary: only CLARK (5D) at commit 5f5ceedee770b76c21e8f1105e5e4e3b84b8d676 completed 3-kernel Palomar registration (PALOMAR-2026-10-07-000006 v1). On main, the all-dimensional / JACKIE external Palomar preflight timed out at its 5.5-hour (19,800s) cap before Comparator, external-kernel, and final axiom checks finished; the written d > 2 finite-symmetry extension is not formalized in Lean, and branch verification/prime-three-mod-four-20261013 is not Palomar-registered and proves translation aperiodicity only.
+
+---
+
+## Reference Note 3: Prime numbers proof (minor arcs at 2/15 + Guth-Maynard): Palomar high-trust
+
+URL: https://jconorgrogan.github.io/findings/prime-minor-arcs/
+Palomar Registry: https://palomar-registry.org/entry?id=PALOMAR-2026-09-27-000001&version=1
+Zenodo DOI: https://doi.org/10.5281/zenodo.23191412
+Repository: https://github.com/jconorgrogan/prime-minor-arcs-2-15
+External Reuse: https://palomar-registry.org/entry?id=PALOMAR-2026-10-11-000010&version=1
+Published: 2026-09-27 | Modified: 2026-12-26
+
+### Verified Results
+- Palomar high-trust entry PALOMAR-2026-09-27-000001 v1 (trust.level: high, commit f369f267): independently verified by Lean, NanoDa, con-ron, and Comparator using standard axioms only; Zenodo preprint DOI 10.5281/zenodo.23191412.
+- 1,861-module Lean 4 formalization proving AllCenterMAP.map_two_fifteenths (Challenge.lean): a uniform all-center local minor-arc L^2 estimate for prime exponential sums S_X(alpha) on every frequency arc B(alpha_0, 1/(2H)) for H >= X^(2/15 + eps), under normalized Haar measure on R/Z.
+- External reuse & citation: Apache-2.0 Lean Fourier, Poisson, Mellin, and Gamma proofs formally adapted and credited by analytic number theorist Mark Lewko in two high-trust Palomar entries, including PALOMAR-2026-10-11-000010 v1 (proving the 39/17 zero-density bound improving Guth-Maynard's 30/13) and PALOMAR-2026-10-09-000005 v1.
+- Replaces Matomaki-Radziwill-Tao's 8/33 local Fourier scale as input to averaged shifted-prime correlations and averaged Goldbach (frequency-arc estimate, not an almost-all physical interval theorem).
+- Includes an internal Lean 4 proof of the epsilon-form Guth-Maynard large-value theorem (actual_guthMaynardTheorem11 derived from actual_fixedWeightProp31, not axiomatized).
+- Standard Lean axioms only (propext, Classical.choice, Quot.sound). Author build: `lake build Challenge Solution SolutionAxiomAudit` on Lean v4.35.0-rc2 (10,797 jobs). Registered Sep 2026 Lean 4.30 snapshot (commit f369f267) passed Linux build, Comparator, NanoDa, con-ron, and Lean kernel replay (100,596 declarations).
+
+### Scope & Caveats
+- Theorem 1.1 vs Zenodo preprint consequences: Palomar-verified AllCenterMAP.map_two_fifteenths establishes the uniform all-center local minor-arc L^2 frequency-arc bound on B(alpha_0, 1/(2H)) (no exceptional centers, normalized Haar measure). Averaged prime-pair / Goldbach consequences are developed separately in the Zenodo preprint; this is not an almost-all physical interval prime-count theorem.
+- Novelty vs formalized machinery: formalizes existing source families (Guth-Maynard large-value estimates, Matomaki-Radziwill-Tao short-interval/correlation machinery, Ford zero-free/exponential-sum bounds, Chen-Gupta-Li character/zero-density estimates) internally; the analytic endpoint carries Guth-Maynard strength through to the uniform all-center 2/15 local minor-arc L^2 input.
+- Uses standard Lean axioms only (zero custom Siegel hypothesis or definition boundary); constants B, D, C, X_0 are ineffective due to Siegel's theorem.
+- AI proving systems made substantive contributions under Conor Grogan's direction; Palomar high trust confirms mechanical verification across Lean, NanoDa, con-ron, and Comparator (not human journal peer review).
+
+---
+
+## Reference Note 4: Tiling equivalent to the consistency of math (ZFC): 975 seeded & 11,487 unseeded Wang tiles
+
+URL: https://jconorgrogan.github.io/findings/zfc-wang-tiles/
+Lean 4 Unseeded Full-Plane Repo (11,487 tiles): https://github.com/jconorgrogan/k230-wang-tiles-lean
+Seeded Half-Plane Repo (975 tiles): https://github.com/jconorgrogan/k230-wang-tiles
+Source Machine: https://github.com/elliotglazer/k230-rocq
+Published: 2026-10-24 | Modified: 2026-12-26
+
+### Verified Results
+- 11,487 unseeded full-plane Wang tiles (jconorgrogan/k230-wang-tiles-lean): Lean 4 theorem K230Verification.exact_11487_equivalence (FinalEquivalence.lean) proving 11,487 distinct translated-only Wang tiles tile the full integer plane Z^2 with no seed tile or boundary condition iff K230 never halts from a blank tape. 0 sorry, 0 custom axioms, 0 native_decide, standard axioms [propext, Quot.sound, Classical.choice], 124 Lean modules; passed leanchecker, strict NanoDa replay, and GitHub Actions Palomar mechanical preflight on 2026-10-24.
+- 975 seeded half-plane Wang tiles (jconorgrogan/k230-wang-tiles): compact compiler mapping Elliot Glazer's 230-state K230 Turing machine into 975 explicit unit-square Wang tiles with one origin seed tile (k230_tiles.tsv SHA-256 0f8fc7689c2b7550bdd725a25a483696d056d59d75961c023a493f1e16546683); verified across 8,561 SAT machine checks (0 mismatches), exact BB(3)/BB(4) champions, and 20,000 space-time rows / 800,100,000 (800.1M) edge matches against K230.
+
+### Scope & Caveats
+- k230-wang-tiles-lean passed Lean, leanchecker, strict NanoDa replay, and GitHub Actions Palomar mechanical preflight on 2026-10-24, but is not Palomar-registered yet; no Palomar acceptance is claimed.
+- K230 <-> Con(ZFC) equivalence is inherited from Elliot Glazer's separate Rocq proof (elliotglazer/k230-rocq) and is not re-proved inside either repository.
+- The 975-tile construction is seeded half-plane only (origin seed fixed; trace verification audits compiler fidelity and does not prove ZFC consistent); the 11,487-tile Lean theorem removes all seed and boundary conditions on Z^2 specifically for K230.
+- AI proving and coding systems made substantive contributions under Conor Grogan's direction; neither repository is human journal peer-reviewed.
+
+---
+
+## Reference Note 5: Satoshi Bitcoin whitepapers cracked: hidden PDF fingerprints across all 3 original editions (384/384 bits)
+
+URL: https://jconorgrogan.github.io/findings/bitcoin-whitepaper-pdf-crack/
+Repository: https://github.com/jconorgrogan/bitcoin-whitepaper-pdf-id-verifier
+Published: 2026-12-26 | Modified: 2026-12-26
+
+### Verified Results
+- OpenOffice.org 2.4 on Windows hashed the temporary file path (which by default included the Windows username under C:\Documents and Settings\<USERNAME>\Local Settings\Temp\...) together with export timestamp and metadata into every PDF /ID trailer. Recovering all 384 bits across all three original Bitcoin whitepaper PDFs checked whether Satoshi leaked a username; all three resolved to d:\tmp\... with zero Windows username exposed.
+- OpenOffice's deterministic base-26 temp-name generator (sv*.tmp/sv*.tmp) paired with the 64 Hz Windows clock grid narrowed the search space enough to recover exact 128-bit MD5 preimages:
+  1. Draft (oct03, Oct 3, 2008): file:///d:/tmp/svi9d.tmp/svial.tmp, TimeValue (1223066998, 140000000), 64 Hz tick 9 (140 ms), /ID BBD1C86BA0031ECDEFBD1FEDE45329B2
+  2. COPA Exhibit NB1 (nov11, Nov 11, 2008): file:///d:/tmp/svnpe.tmp/sv55.tmp, TimeValue (1226419234, 828000000), 64 Hz tick 53 (828 ms), /ID 693BFE527899A65C197B4CD42561A6C4
+  3. bitcoin.pdf (mar24, Mar 24, 2009): file:///d:/tmp/sv32m.tmp/sv33g.tmp, TimeValue (1237915995, 203000000), 64 Hz tick 13 (203 ms), /ID CA1B0A44BD542453BEF918FFCD46DC04
+- Offline stdlib Python verifier runs in under one second (`python3 verify.py` -> "3/3 IDs, 384/384 bits verified").
+
+### Scope & Caveats
+- Not a cryptographic signature or authorship proof; cannot authenticate chain of custody of Exhibit NB1.
+- Millisecond offsets (140, 828, 203 ms) are compatible with 64 Hz ticks but do not prove a single physical machine, CPU count, or bare-metal vs VM host.
+- Using d:\tmp is compatible with both routine developer setup and deliberate operational security.
+
+---
+
+## Reference Note 6: RISC Zero critical zero-knowledge bug allowing forged proofs (patched in v3.2.0)
+
+URL: https://jconorgrogan.github.io/findings/risc-zero-soundness-bug/
+Advisories & Fix Commit:
+- https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4
+- https://github.com/risc0/zirgen/security/advisories/GHSA-ch2h-hq7p-7w22
+- https://github.com/risc0/risc0-ethereum/security/advisories/GHSA-q269-jqj2-29mg
+- https://github.com/risc0/zirgen/commit/4ecf5f4b02ef11bbb21ca9f86bf2a6041fccb7d4
+- https://github.com/risc0/risc0/releases/tag/v3.2.0
+Published: 2026-12-15 | Modified: 2026-12-26
+
+### Technical Root Cause & Timeline
+- RISC Zero's rv32im v2/v3 circuit maps 4 GiB of guest RAM (2^22 pages of 256 words) and its depth-22 Poseidon2 Merkle tree into one flat Baby Bear (P = 2^31 - 2^27 + 1) word-address space.
+- In zirgen/circuit/rv32im/v2/dsl/inst_p2.zir, PoseidonPaging checked IsU24(curIdx) and index monotonicity but omitted disjoint per-mode domain bounds ([1, 2^22) for nodes vs [2^22, 2^23) for pages). Passing a node index to StorePage wrapped (curIdx - 2^22) * 256 (mod P) onto internal Merkle node words near the root.
+- Because MemoryPageOut (mem.zir) leaves its written replacement data unconstrained by design (sound only when each word is paged out at most once), cross-mode aliasing allowed paging out the same internal Merkle node words twice (aliased StorePage followed by StoreNode), enabling arbitrary internal digest replacement and arbitrary STARK, succinct, Groth16, and on-chain receipt forgery for any ImageID, journal digest, and exit code across v2.0.0-v3.1.0.
+- Timeline: 2026-11-24 read-only static audit of compiled rv32im AIR and vulnerability report sent to RISC Zero Security; 2026-11-25 per-mode curIdx bounds committed in risc0/zirgen (4ecf5f4b02); 2026-12-15 fix published in RISC Zero v3.2.0 across all three GHSAs with Groth16 trusted setup 2026-12-01.1 and rotated on-chain verifier selector 0x2f34b762 (superseding 0xe71e6620; the Solidity verifier contract itself had no bug).
+
+### Scope & Caveats
+- GHSA-2hwm-f3w3-mqh4, GHSA-ch2h-hq7p-7w22, and GHSA-q269-jqj2-29mg patch three independent soundness defects in v3.2.0: (1) rv32im PoseidonPaging, (2) recursion micro-ops (INV / IS_ZERO / READ_IOP_BODY), and (3) stark_verify.circom Baby Bear range checks. Conor Grogan's report covers solely the rv32im PoseidonPaging defect.
+- The published GitHub advisories list no external researcher credits (credits field is empty); no official GHSA credit attribution is claimed. Remediated in v3.2.0; no exploit code is published here.
+
+---
+
+## Reference Note 7: Crypto Canary: live 24/7 Bitcoin quantum exposure monitor (43,053 canary addresses)
+
+URL: https://jconorgrogan.github.io/findings/crypto-canary/
+Live Dashboard: https://jconorgrogan.github.io/crypto-canary/
+Repository: https://github.com/jconorgrogan/crypto-canary
+Published: 2026-11-15 | Modified: 2026-12-26
+
+### Verified Results
+- Live 24/7 early-warning monitor tracking 43,053 public Tier 0-6 Bitcoin canary addresses (Patoshi blocks, burn addresses, dormant funds, vaults, puzzles) plus a separate 135-address BTC/ETH balance sweep.
+- At block 978,177 (Nov 2026), 64.10% of circulating Bitcoin supply (12.90M BTC) had no recorded on-chain public-key exposure.
+- Publishes open CORS-enabled JSON feeds (live-heartbeat.json, exposure.json, status.json, notable_lookup.json) and an Atom 1.0 feed. Tests run via `pip install -r requirements-test.txt && python3 -m unittest discover -s tests -v`.
+
+### Scope & Caveats
+- On-chain movement from a dormant or canary address triggers manual investigation and is not standalone proof of quantum computing or key compromise. Static snapshots report aggregate figures only for non-public watch cohorts.
+
+---
+
+## Additional Items, Forensics & Press
+
+- Antihydra 4-state reduction: 6-state halting problem reduced to 4 states (Lean 4): https://github.com/jconorgrogan/antihydra-four-state
+- AbsoluteShtuka.lean reconstruction & GPU backtest (Lean 4; independent backtest, not a proof of abc): https://github.com/jconorgrogan/absolute-shtuka-backtest (PR #1: https://github.com/jconorgrogan/statements_only/pull/1)
+- Lost-ETH: 912,296+ permanently lost ETH ($3.4B+ as of Jan 2025): https://github.com/jconorgrogan/Lost-ETH (The Block: https://www.theblock.co/news/ecosystems/2023-03-21-over-1-billion-of-ether-lost-forever-bugs-human-error-221453)
+- Founding member of SEAL (Security Alliance), now inactive: https://github.com/security-alliance/seal-911/blob/4c9b4a78b0834c985a27afb64953b5d6d0fd28ad/README.md (member profile: https://securityalliance.org/members/user_shkgwWbtWtNuTM1W)
+- JamesGPT (395 stars): https://github.com/jconorgrogan/JamesGPT
+- CLARKGPT (231 stars): https://github.com/jconorgrogan/CLARKGPT
+- RecursiveLearningAI (32 stars): https://github.com/jconorgrogan/RecursiveLearningAI
+- spigot: local Rust AI router & SQLite spend ledger: https://github.com/jconorgrogan/spigot
+- How Hackers Stole $6.3 Billion From Binance in Minutes: https://gizmodo.com/how-hackers-stole-6-3-billion-from-binance-in-minutes-2000833158 (The Block: https://www.theblock.co/news/markets/2026-10-29-binance-investigating-hack-suspicious-outflows-5-billion-432171; PCMag: https://www.pcmag.com/news/binance-investigates-reports-of-hack-as-billions-in-crypto-get-moved)
+- Binance's $39m Community Chest Fund pledge scrapped over reputational concerns (Malta cancer charity): https://timesofmalta.com/article/binance-39m-community-chest-fund-pledge-scrapped.1117919 (Decrypt: https://decrypt.co/344368/36-5m-in-bnb-donated-to-maltese-cancer-patients-unclaimed-after-7-years-heres-why)
+- China-U.S. $13B LuBian Bitcoin mining pool hack dispute: https://gizmodo.com/china-accuses-united-states-of-13-billion-bitcoin-mining-pool-hack-2000684994
+- Coinbase Executive Says FBI Accidentally Doxxed Its Crypto Wallets: Tokens Revealed: https://beincrypto.com/coinbase-executive-fbi-doxxed-crypto-wallets/
+- Binance listing frontrunning exposé (followed by Binance $5M whistleblower bounty): https://cointelegraph.com/news/binance-5m-bounty-ron-token-listing-debate
+- Coinbase exec says Trump's Strategic Bitcoin Reserve could remove about $18 billion of sell-side pressure: https://www.theblock.co/news/markets/2025-03-06-coinbase-exec-says-trumps-strategic-bitcoin-reserve-could-remove-about-18-billion-of-sell-side-pressure-345118
+- Balancer $120M exploit Tornado Cash funding trace: https://gizmodo.com/120-million-exploit-has-chilling-effect-on-entire-crypto-ecosystem-2000680860
+- Coinbase exec says SBF was behind 2022's stETH depeg: https://www.investing.com/news/cryptocurrency-news/coinbase-exec-says-sbf-was-behind-2022s-steth-depeg-2991265
+- Ethereum ICO whale identified as LHV Bank founder Rain Lõhmus: https://cointelegraph.com/news/lhv-bank-founder-owner-mystery-stuck-ether
+- Mystery $1.2M Bitcoin send to Satoshi's Genesis wallet: https://www.forbes.com/sites/digital-assets/2024/01/07/satoshi-woke-up-legend-of-bitcoins-mystery-creator-satoshi-nakamoto-suddenly-deepens/ (The Block: https://www.theblock.co/news/ecosystems/2024-01-06-someone-sent-1-2-million-of-bitcoin-to-the-genesis-wallet-mined-by-satoshi-nakamoto-270748)
+- SBF's wallet: 2M Raydium tokens before FTX listing: https://unchainedcrypto.com/sbfs-wallet-received-2m-raydium-tokens-before-ftx-listing-says-coinbase-director/
+- Coinbase's Conor Grogan suggests FTX may still have 7 to 8 figures in abandoned Alameda wallets: https://www.cryptopolitan.com/ftx-estate-continues-to-find-millions/
+- SBF's $625 million Bored Ape spree: https://www.vanityfair.com/news/2022/10/sam-bankman-fried-ftx-bored-apes
+- FTX-Alameda Solana addresses dataset: https://github.com/jconorgrogan/FTX-Alameda-Solana-Addresses
+- Hobbies & Other: HermitBench (https://github.com/jconorgrogan/HermitBench), Genie-Prompt (https://github.com/jconorgrogan/Genie-Prompt), Stern-Brocot Tree Analysis (https://github.com/jconorgrogan/Stern-Brocot-Tree-exploration), Theodorus Spiral Studies (https://github.com/jconorgrogan/SpiralOfTheodorus; live: https://jconorgrogan.github.io/SpiralOfTheodorus/), Hypercube Random Walks (https://github.com/jconorgrogan/Visualization-of-hypercube-random-walk), Finding Pi with a Straightedge (https://github.com/jconorgrogan/Slice-of-Pi), Flower of Life Patterns (https://github.com/jconorgrogan/floweroflife), Hypercubes and e (https://github.com/jconorgrogan/Generalized-Hypercubes-and-e), Circle Node Art Generator (https://github.com/jconorgrogan/-Counting-Circle-Node-Art), Chaotic Phasors Encryption (https://github.com/jconorgrogan/Chaotic-Phasors-Encryption), Distinction Theory (https://distinction-theory.replit.app/), Chess Composition #1 (https://x.com/jconorgrogan/status/1559895500425404419), Chess Composition: Five Horseman of the Apocalypse (https://x.com/jconorgrogan/status/1560319266020200448).
+- Goal: Engineer the entropy of this universe so precisely that its black holes spawn infinite universes each embedded with the precise conditions for life in the next Penrosian aeons
