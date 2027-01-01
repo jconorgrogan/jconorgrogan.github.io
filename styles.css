@@ -180,6 +180,20 @@ a:focus-visible {
   color: #444444;
 }
 
+.compact-grid .chess-project {
+  grid-column: 1 / -1;
+  margin-bottom: 5px;
+  text-wrap: pretty;
+}
+
+.chess-record {
+  display: block;
+}
+
+.chess-record .inline-meta {
+  white-space: nowrap;
+}
+
 .compact-grid li > a:first-child {
   color: #111111;
 }

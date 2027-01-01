@@ -8,9 +8,11 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+from urllib.robotparser import RobotFileParser
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -44,6 +46,9 @@ class PageInspector(HTMLParser):
         self.meta_name: dict[str, str] = {}
         self.meta_prop: dict[str, str] = {}
         self.canonical: str | None = None
+        self.author_links: list[str] = []
+        self.byline_dates: list[str] = []
+        self.robots: list[str] = []
         self.internal_refs: list[str] = []
         self.all_hrefs: list[str] = []
         self.in_jsonld = False
@@ -67,6 +72,8 @@ class PageInspector(HTMLParser):
             content = attr_map.get("content", "").strip()
             if name:
                 self.meta_name[name] = content
+            if name in ("robots", "googlebot"):
+                self.robots.extend(re.split(r"[,\s]+", content.lower()))
             if prop:
                 self.meta_prop[prop] = content
         elif t == "link":
@@ -80,8 +87,12 @@ class PageInspector(HTMLParser):
                 self.all_hrefs.append(href)
                 if href.startswith("/"):
                     self.internal_refs.append(href)
+        elif t == "time" and "datetime" in attr_map:
+            self.byline_dates.append(attr_map["datetime"])
         elif t in ("a", "area"):
             href = attr_map.get("href", "").strip()
+            if "author" in attr_map.get("rel", "").split():
+                self.author_links.append(href)
             if href:
                 self.all_hrefs.append(href)
                 if href.startswith("/") or href.startswith("#"):
@@ -198,6 +209,7 @@ def main() -> int:
         errors.append(f"Missing expected HTML page: {missing.relative_to(ROOT)}")
 
     site_origin = None
+    publication_dates: dict[str, str] = {}
     id_index: dict[Path, set[str]] = {}
     parsed_pages: dict[Path, PageInspector] = {}
 
@@ -234,9 +246,25 @@ def main() -> int:
             errors.append(f"{rel}: missing JSON-LD <script type='application/ld+json'>")
         for idx, block in enumerate(inspector.jsonld_blocks, start=1):
             try:
-                json.loads(block)
+                data = json.loads(block)
             except json.JSONDecodeError as exc:
                 errors.append(f"{rel}: invalid JSON-LD block #{idx}: {exc}")
+                continue
+            if isinstance(data, dict) and data.get("@type") == "TechArticle":
+                if data.get("url") != inspector.canonical:
+                    errors.append(f"{rel}: article URL differs from canonical URL")
+                published = data.get("datePublished", "")
+                try:
+                    date.fromisoformat(published)
+                except (TypeError, ValueError):
+                    errors.append(f"{rel}: invalid article publication date")
+                    continue
+                if published not in inspector.byline_dates or published != inspector.meta_prop.get("article:published_time"):
+                    errors.append(f"{rel}: publication dates must agree in the byline, JSON-LD and Open Graph")
+                if "/" not in inspector.author_links:
+                    errors.append(f"{rel}: missing author link to profile")
+                if inspector.canonical:
+                    publication_dates[inspector.canonical] = published
 
         if inspector.non_jsonld_scripts > 0:
             errors.append(f"{rel}: contains {inspector.non_jsonld_scripts} non-JSON-LD <script> tag(s)")
@@ -260,6 +288,21 @@ def main() -> int:
         if not (ROOT / required).is_file():
             errors.append(f"Missing required root file: {required}")
 
+    origin = site_origin or "https://jconorgrogan.github.io"
+    article_urls = {f"{origin}/findings/{slug}/" for slug in EXPECTED_FINDING_SLUGS}
+    expected_locs = {f"{origin}/", *article_urls}
+    for url in sorted(article_urls - publication_dates.keys()):
+        errors.append(f"Missing dated TechArticle for {url}")
+    for url in sorted(expected_locs):
+        path = resolve_internal_path(urlparse(url).path, ROOT / "index.html")
+        page = parsed_pages.get(path) if path else None
+        if page is None:
+            continue  # Missing files reported above.
+        if page.canonical != url or page.meta_prop.get("og:url") != url:
+            errors.append(f"{url}: canonical and Open Graph URLs must match the page")
+        if {"noindex", "none", "nofollow"}.intersection(page.robots):
+            errors.append(f"{url}: restrictive robots meta directive")
+
     sitemap_path = ROOT / "sitemap.xml"
     if sitemap_path.is_file():
         try:
@@ -269,13 +312,10 @@ def main() -> int:
             locs = [el.text.strip() for el in root.findall("sm:url/sm:loc", ns) if el.text]
             if not locs:
                 errors.append("sitemap.xml: no <loc> entries found")
-            origin = site_origin or "https://jconorgrogan.github.io"
-            expected_locs = {
-                f"{origin}/",
-                f"{origin}/llms.txt",
-                f"{origin}/llms-full.txt",
-                *(f"{origin}/findings/{slug}/" for slug in EXPECTED_FINDING_SLUGS),
-            }
+            if len(locs) != len(set(locs)):
+                errors.append("sitemap.xml: duplicate URL")
+            for extra in sorted(set(locs) - expected_locs):
+                errors.append(f"sitemap.xml: unexpected URL {extra}")
             missing_locs = sorted(expected_locs - set(locs))
             for ml in missing_locs:
                 errors.append(f"sitemap.xml: missing expected URL {ml}")
@@ -298,17 +338,23 @@ def main() -> int:
                 errors.append(
                     f"feed.xml: expected {len(EXPECTED_FINDING_SLUGS)} entries, found {len(entries)}"
                 )
-            origin = site_origin or "https://jconorgrogan.github.io"
+            feed_urls = set()
             for entry in entries:
                 link_el = entry.find("atom:link[@rel='alternate']", ns)
                 if link_el is None or not link_el.get("href"):
                     errors.append("feed.xml: entry missing alternate <link>")
                     continue
                 href = link_el.get("href", "")
+                feed_urls.add(href)
+                published = entry.findtext("atom:published", default="", namespaces=ns)
+                if published[:10] != publication_dates.get(href):
+                    errors.append(f"feed.xml: article publication date mismatch for {href}")
                 parsed_href = urlparse(href)
                 if f"{parsed_href.scheme}://{parsed_href.netloc}" == origin:
                     if resolve_internal_path(parsed_href.path or "/", ROOT / "index.html") is None:
                         errors.append(f"feed.xml: entry link does not resolve locally: {href}")
+            if feed_urls != article_urls:
+                errors.append("feed.xml: alternate links must cover the published articles")
         except ET.ParseError as exc:
             errors.append(f"feed.xml: XML parse error: {exc}")
 
@@ -331,8 +377,13 @@ def main() -> int:
         ):
             if f"User-agent: {bot}" not in robots_text:
                 errors.append(f"robots.txt: missing explicit allow for {bot}")
-        if "Sitemap:" not in robots_text:
-            errors.append("robots.txt: missing Sitemap directive")
+        robots = RobotFileParser()
+        robots.parse(robots_text.splitlines())
+        if f"{origin}/sitemap.xml" not in (robots.site_maps() or []):
+            errors.append("robots.txt: missing canonical sitemap URL")
+        for url in sorted(expected_locs):
+            if not robots.can_fetch("Googlebot", url):
+                errors.append(f"robots.txt: Googlebot blocked from {url}")
 
     buzzword_patterns = [
         (word, re.compile(r"\b" + re.escape(word) + r"\b", re.IGNORECASE))
@@ -381,7 +432,7 @@ def main() -> int:
     )
     print(
         f"PASS: {len(html_files)} HTML pages, sitemap.xml, feed.xml, robots.txt, "
-        f"llms.txt, llms-full.txt verified (0 broken links, 0 JSON-LD/XML errors, "
+        f"llms.txt, llms-full.txt verified (0 broken internal links, 0 JSON-LD/XML errors, "
         f"0 em/en dashes, 0 buzzwords, 0 emojis{bl_note})."
     )
     return 0
